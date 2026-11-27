@@ -2,8 +2,8 @@
 
 - Qiyida - X99
     - CPU:
-        - Intel Xeon E5-2680 v4
-            - Cores: 14C / 28T
+        - Intel Xeon E5-2698 v4
+            - Cores: 20C / 40T
             - Frequency: 2.4 GHz base / 3.3 GHz boost
     - RAM:
         - 64GB DDR4 (4x16GB, Dual Channel)
