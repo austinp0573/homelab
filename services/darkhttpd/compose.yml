@@ -1,0 +1,14 @@
+services:
+  darkhttpd:
+    image: local/darkhttpd:latest
+    container_name: darkhttpd-test
+    ports:
+      - 8803:8803
+    restart: unless-stopped
+    #environment:
+      # Note: those envs are customizable but also optional
+      #- SERVER_ROOT=/var/public
+      #- SERVER_CONFIG_FILE=/etc/sws.toml
+    volumes:
+      - ./www:/www:ro
+      #- ./sws.toml:/etc/sws.toml
