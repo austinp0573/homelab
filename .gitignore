@@ -46,3 +46,4 @@ scripts/legacy/
 !.sops.env
 CLEANUP.md
 .nfs00*
+.zed/*
