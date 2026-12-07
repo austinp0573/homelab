@@ -21,8 +21,8 @@
 
 * There is a wealth of stuff I think would genuinely be useful to others.
   * However I need to spend some focused time cleaning it up and making it usable by someone other than myself.
-    * Unfortunately making new things, and tinkering is what bring me joy.
-    * Clean up for public consumption always ends tomorrow's activity.
+    * Unfortunately making new things, and tinkering is what brings me joy.
+    * Clean up for public consumption always ends up being tomorrow's activity.
  
 * If there's a tool in `services/` the provided setup has been tested and works. 
 
