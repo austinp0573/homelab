@@ -1,14 +1,18 @@
 services:
   darkhttpd:
-    image: local/darkhttpd:latest
-    container_name: darkhttpd-test
+    image: forgejo.mgmt.tusko.org/austin/darkhttpd:latest
+    container_name: darkhttpd
     ports:
-      - 8803:8803
+      - 8803:8080
     restart: unless-stopped
-    #environment:
-      # Note: those envs are customizable but also optional
-      #- SERVER_ROOT=/var/public
-      #- SERVER_CONFIG_FILE=/etc/sws.toml
+   # command:
+   #   - /www
+   #   - --port
+   #   - "8080"
+   #   - --no-listing
+   #   - --no-server-id
+   #   - --hide-dotfiles
+   #   - --auth
+   #   - "<DESIRED_USERNAME:UNHASHED_PASSWORD(plain text present in ps output)>"
     volumes:
       - ./www:/www:ro
-      #- ./sws.toml:/etc/sws.toml
