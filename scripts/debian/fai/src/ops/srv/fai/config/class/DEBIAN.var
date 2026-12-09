@@ -1,0 +1,13 @@
+release=trixie
+
+apt_cdn=http://deb.debian.org
+security_cdn=http://security.debian.org
+secsuite="${release}-security"
+
+CONSOLEFONT=
+KEYMAP=us
+
+MODULESLIST=""
+
+# select the kernel metapackage for the target architecture
+kernelname="linux-image-$(dpkg --print-architecture)"

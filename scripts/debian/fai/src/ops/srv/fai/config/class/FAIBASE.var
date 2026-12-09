@@ -1,0 +1,14 @@
+# require signed package repositories
+FAI_ALLOW_UNSIGNED=0
+LOGUSER= # standalone iso has no pxe server to update
+
+UTC=yes
+TIMEZONE=America/Chicago
+
+# disable root password authentication
+ROOTPW='!'
+
+STOP_ON_ERROR=700
+MAXPACKAGES=800
+
+FAI_DEBOOTSTRAP="trixie http://deb.debian.org/debian"
