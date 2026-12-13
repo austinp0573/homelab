@@ -1,0 +1,5 @@
+#!/bin/bash
+
+set -e
+
+fcopy -BMvc DEBIAN_DEFAULT /etc/apt/sources.list
