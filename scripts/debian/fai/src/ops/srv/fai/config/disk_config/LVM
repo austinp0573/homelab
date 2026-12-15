@@ -1,0 +1,9 @@
+disk_config disk1 disklabel:msdos bootable:1 fstabkey:uuid align-at:1M
+
+primary /boot 1G  ext4 rw,noatime
+primary -     4G- -    -
+
+disk_config lvm
+
+vg vg1 disk1.2
+vg1-root / 4G- ext4 rw,noatime,errors=remount-ro createopts="-m 1"

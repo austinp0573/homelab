@@ -1,0 +1,4 @@
+disk_config disk1 disklabel:gpt bootable:1 fstabkey:uuid align-at:1M
+
+p=efi  /boot/efi 512M vfat defaults createopts="-F 32"
+p=root /         4G- ext4 rw,noatime,errors=remount-ro createopts="-m 1"
