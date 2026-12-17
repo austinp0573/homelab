@@ -1,0 +1,38 @@
+PACKAGES install-norec
+
+# shell and command-line utilities
+bash-completion
+file
+gettext-base
+less
+man-db
+manpages
+ncurses-term
+
+# networking
+bind9-dnsutils
+curl
+iputils-ping
+netcat-openbsd
+openssh-client
+openssh-server
+traceroute
+wget
+
+# system administration
+lsof
+procps
+psmisc
+sudo
+
+# scripting and package configuration
+perl
+python3
+ucf
+
+# file transfer and archives
+media-types
+rsync
+unzip
+xz-utils
+zstd

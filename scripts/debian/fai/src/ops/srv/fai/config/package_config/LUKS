@@ -1,0 +1,2 @@
+PACKAGES install-norec
+cryptsetup-initramfs    # encrypted root filesystem support

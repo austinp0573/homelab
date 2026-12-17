@@ -1,0 +1,45 @@
+# core operating system
+PACKAGES install-norec
+
+systemd-sysv
+systemd-timesyncd
+linux-sysctl-defaults
+udev
+dbus
+initramfs-tools
+
+# system configuration
+ca-certificates
+debian-archive-keyring
+locales
+tzdata
+adduser
+
+# storage
+util-linux
+e2fsprogs
+
+# networking
+iproute2
+ifupdown
+isc-dhcp-client
+
+# amd64 kernel
+PACKAGES install-norec AMD64
+
+linux-image-amd64
+
+# legacy bios bootloader
+PACKAGES install-norec GRUB_PC
+
+grub-pc
+
+# uefi bootloader
+PACKAGES install-norec GRUB_EFI
+
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+dosfstools
+efibootmgr
+binutils

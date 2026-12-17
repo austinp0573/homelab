@@ -1,0 +1,15 @@
+PACKAGES install-norec
+
+bat
+fastfetch
+git
+htop
+jq
+net-tools
+ripgrep
+sysstat
+tcpdump
+tealdeer
+tmux
+vim-nox
+whois

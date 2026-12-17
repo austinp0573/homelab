@@ -1,0 +1,21 @@
+PACKAGES install-norec
+
+# ethernet and network controllers
+#firmware-bnx2
+#firmware-bnx2x
+firmware-realtek
+firmware-intel-misc
+
+# wireless networking
+firmware-iwlwifi
+firmware-brcm80211
+#firmware-atheros
+firmware-mediatek
+
+# graphics and miscellaneous hardware
+firmware-linux-nonfree
+firmware-intel-graphics
+
+# cpu microcode
+intel-microcode
+#amd64-microcode
