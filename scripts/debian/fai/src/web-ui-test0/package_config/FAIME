@@ -1,0 +1,4 @@
+PACKAGES install-norec
+fastfetch htop vim-nox bat apt-transport-https git curl jq lsof net-tools qemu-guest-agent rsync tealdeer wget rsync software-properties-common systat tcpdump tmux unzip ripgrep
+PACKAGES install
+task-english

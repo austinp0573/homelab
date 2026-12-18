@@ -1,0 +1,9 @@
+# if some firmware is not yet available in backports (for a certain release)
+# add these packages here with the release name
+
+PACKAGES install
+linux-image-amd64$bpo # yes bpo kernel is already available
+
+
+PACKAGES install TRIXIE
+wireless-regdb # not yet available as bpo

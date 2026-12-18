@@ -1,0 +1,23 @@
+# check this for firmware packages in backports
+# https://tracker.debian.org/pkg/firmware-nonfree
+
+PACKAGES install
+# you may want these non-free kernel drivers
+firmware-bnx2$bpo firmware-bnx2x$bpo firmware-realtek$bpo
+firmware-linux-nonfree$bpo
+
+PACKAGES install
+firmware-atheros$bpo firmware-ath9k-htc
+
+PACKAGES install
+# wifi/wireless firmware
+atmel-firmware firmware-brcm80211$bpo firmware-misc-nonfree$bpo
+firmware-iwlwifi$bpo firmware-libertas$bpo firmware-zd1211
+firmware-ti-connectivity$bpo
+firmware-netronome$bpo firmware-netxen$bpo
+firmware-cavium$bpo
+firmware-ipw2x00
+
+
+PACKAGES install TRIXIE
+firmware-mediatek

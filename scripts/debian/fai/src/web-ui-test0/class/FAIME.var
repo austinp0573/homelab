@@ -1,0 +1,11 @@
+KEYMAP=us
+TIMEZONE=UTC
+locales="en_US"
+ROOTPW=''
+username=austin
+USERPW='$y$j9T$vYfCkG9m0LIUBks3Ki7f70$EJVrYFwE54eliIICd3tAz5x1ROQNjh4x2PPaX/SNzy7'
+release=trixie
+secsuite=trixie-security
+bpo=/trixie-backports
+postinst=fai-test-script.sh
+rclocal=1
