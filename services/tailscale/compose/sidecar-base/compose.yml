@@ -1,0 +1,30 @@
+# deploy to /opt/tailscale-sidecar/ (rename for whatever service this sits next to)
+
+services:
+  tailscale:
+    image: ${TAILSCALE_IMAGE:-tailscale/tailscale:latest}
+    container_name: ${TS_CONTAINER_NAME:-tailscale}
+    hostname: ${TS_HOSTNAME:-tailscale}
+    env_file: .env
+    volumes:
+      - ./ts-state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    # sample app listens on :80 in the shared netns - published on the host for local checks.
+    # for tailnet-only access, delete this ports block.
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    restart: ${RESTART_POLICY:-unless-stopped}
+
+  # placeholder app. replace with whatever you are sidecaring.
+  # shares the tailscale netns, so it is reachable on the tailnet IP and via HOST_PORT above.
+  app:
+    image: ${APP_IMAGE:-nginx:alpine}
+    container_name: ${APP_CONTAINER_NAME:-tailscale-app}
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    restart: ${RESTART_POLICY:-unless-stopped}
