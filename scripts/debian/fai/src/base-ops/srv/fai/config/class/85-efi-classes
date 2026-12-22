@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# select the EFI variant of the active disk layout
+if [ ! -d /sys/firmware/efi ] || ifclass GRUB_PC; then
+    exit 0
+fi
+
+for c in LVM FAIBASE; do
+    if ifclass "$c"; then
+        echo "${c}_EFI"
+        break
+    fi
+done
+
+exit 0

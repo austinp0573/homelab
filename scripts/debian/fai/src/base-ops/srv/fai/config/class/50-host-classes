@@ -1,0 +1,9 @@
+#!/bin/bash
+
+echo "FAIBASE DEBIAN PERSONAL AUTOUPDATES"
+
+if systemd-detect-virt --vm --quiet; then
+    echo "VM"
+else
+    echo "BAREMETAL"
+fi
