@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="server"
+
+usage() {
+    cat <<'EOF'
+Usage: sudo ./install-prompt.sh [--server | --local]
+
+Installs /etc/custom-prompt.sh and wires it into /etc/skel/.bashrc,
+/root/.bashrc, and /home/*/.bashrc (idempotent).
+
+Options:
+  --server   Mark this machine as a server (default; always shows the = prefix)
+  --local    Mark this machine as a personal device (= prefix only over SSH)
+  -h, --help Show this help
+EOF
+}
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --server) MODE="server" ;;
+        --local)  MODE="local" ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+    esac
+    shift
+done
+
+if [ "$EUID" -ne 0 ]; then
+    echo "Run as root (e.g., sudo $0)." >&2
+    exit 1
+fi
+
+if [ "$MODE" = "server" ]; then
+    touch /etc/prompt-server
+    chmod 0644 /etc/prompt-server
+else
+    rm -f /etc/prompt-server
+fi
+
+cat <<'EOF' > /etc/custom-prompt.sh
+[[ $- == *i* ]] || return
+
+if [ -n "${SSH_CONNECTION:-}" ] || [ -f /etc/prompt-server ]; then
+    _p_bar='\[\e[38;2;255;180;0m\]=\[\e[0m\]'
+else
+    _p_bar=''
+fi
+
+if [ "$EUID" -eq 0 ]; then
+    _p_uh='\[\e[38;2;255;0;0m\]'
+else
+    _p_uh='\[\e[38;2;0;255;0m\]'
+fi
+
+PS1="${_p_bar}"'${debian_chroot:+($debian_chroot)}'"${_p_uh}"'\[\e[1m\]\u\[\e[0m\]\[\e[38;2;0;129;255m\]\[\e[1m\]'"${_p_uh}"'\h\[\e[0m\]\[\e[38;2;125;125;125m\](\[\e[1m\]\[\e[38;2;0;129;255m\]\j\[\e[0m\]\[\e[38;2;125;125;125m\]):\[\e[1m\]\[\e[38;2;110;90;255m\]\w\[\e[0m\]\n'"${_p_bar}"'\[\e[38;2;125;125;125m\][\[\e[0m\]\[\e[38;2;255;0;0m\]$?\[\e[0m\]\[\e[38;2;125;125;125m\]]\[\e[0m\] \[\e[38;2;0;129;255m\]\[\e[1m\]\$\[\e[0m\] '
+unset _p_bar _p_uh
+EOF
+chmod 0644 /etc/custom-prompt.sh
+
+HOOK='[ -r /etc/custom-prompt.sh ] && source /etc/custom-prompt.sh'
+for rc in /etc/skel/.bashrc /root/.bashrc /home/*/.bashrc; do
+    [ -f "$rc" ] || continue
+    grep -Fqx "$HOOK" "$rc" || printf '\n%s\n' "$HOOK" >> "$rc"
+done

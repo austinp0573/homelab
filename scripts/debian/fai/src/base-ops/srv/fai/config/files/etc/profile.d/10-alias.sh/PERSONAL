@@ -1,0 +1,8 @@
+alias grep='grep -n --color=always'
+alias gs='git status -uall'
+alias l='ls -lArth --color=always'
+alias ls='ls --color=auto'
+alias tree='tree -a -h --du -I .git'
+alias bat=batcat
+export EDITOR=vim
+alias k=kubectl
