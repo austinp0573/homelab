@@ -1,0 +1,20 @@
+# personal command-line tools
+PACKAGES install-norec
+
+bat
+binutils                # provides strings
+fastfetch
+git
+htop
+jq
+net-tools
+ripgrep
+sysstat
+tcpdump
+tealdeer
+tmux
+vim-nox
+whois
+
+# backports
+yq-go/trixie-backports

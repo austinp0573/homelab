@@ -1,0 +1,104 @@
+# core operating system
+PACKAGES install-norec
+
+systemd-sysv
+systemd-timesyncd
+linux-sysctl-defaults
+udev
+dbus
+initramfs-tools
+
+# system configuration
+ca-certificates
+debian-archive-keyring
+locales
+tzdata
+adduser
+
+# storage
+util-linux
+e2fsprogs
+
+# networking
+iproute2
+ifupdown
+network-manager
+systemd-resolved
+
+# shell and command-line utilities
+bash-completion
+file
+gettext-base
+less
+man-db
+manpages
+ncurses-term
+
+# network tools
+bind9-dnsutils
+curl
+iputils-ping
+netcat-openbsd
+openssh-client
+openssh-server
+traceroute
+wget
+
+# system administration
+apparmor                # loads the default profiles used by container runtimes
+libpam-systemd          # user sessions for systemctl --user
+lsof
+procps
+psmisc
+sudo
+
+# scripting and package configuration
+perl
+python3
+ucf
+
+# file transfer and archives
+media-types
+rsync
+unzip
+xz-utils
+zstd
+
+# amd64 kernel
+PACKAGES install-norec AMD64
+
+linux-image-amd64
+
+# legacy bios bootloader
+PACKAGES install-norec GRUB_PC
+
+grub-pc
+
+# uefi bootloader
+PACKAGES install-norec GRUB_EFI
+
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+dosfstools
+efibootmgr
+
+# automatic security updates
+PACKAGES install-norec AUTOUPDATES
+
+unattended-upgrades
+
+# optional volume management
+PACKAGES install-norec LVM
+
+lvm2
+
+# optional encrypted root filesystem support
+PACKAGES install-norec LUKS
+
+cryptsetup-initramfs
+
+# optional amd64 memory test
+PACKAGES install-norec MEMTEST && AMD64
+
+memtest86+

@@ -1,0 +1,3 @@
+# common packages for virtual machines
+PACKAGES install-norec
+qemu-guest-agent

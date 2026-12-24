@@ -1,0 +1,32 @@
+PACKAGES install-norec
+
+# console and hardware tools
+console-setup
+kbd
+pciutils
+usbutils
+hdparm                  # ata/sata drive management
+smartmontools           # drive health monitoring
+nvme-cli                # nvme drive management
+
+# ethernet and network controllers
+#firmware-bnx2
+#firmware-bnx2x
+firmware-realtek
+firmware-intel-misc
+
+# graphics and miscellaneous hardware
+firmware-linux-nonfree
+firmware-intel-graphics
+
+# cpu microcode
+intel-microcode
+#amd64-microcode
+
+# wifi is not needed at this time, uncomment this block to use it
+#PACKAGES install-norec
+#wpasupplicant
+#firmware-iwlwifi
+#firmware-brcm80211
+#firmware-atheros
+#firmware-mediatek
