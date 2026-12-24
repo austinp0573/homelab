@@ -1,0 +1,13 @@
+#!/bin/bash
+
+if ! ifclass DHCPC; then
+    exit 0
+fi
+
+hostname=$(<"$target/etc/hostname")
+if [[ -z $hostname ]]; then
+    echo "ERROR: Missing target hostname for /etc/hosts" >&2
+    exit 1
+fi
+
+ainsl -s /etc/hosts "127.0.1.1 $hostname"

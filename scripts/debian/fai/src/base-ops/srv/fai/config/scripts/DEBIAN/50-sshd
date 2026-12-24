@@ -1,0 +1,4 @@
+#!/bin/bash
+# install the ssh password login setting for the active class
+
+fcopy -M /etc/ssh/sshd_config.d/10-password-login.conf
