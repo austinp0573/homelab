@@ -1,0 +1,6 @@
+# everything not set here is the containerd default
+version = 3
+
+# kubernetes and systemd must agree on who manages cgroups
+[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
+SystemdCgroup = true
