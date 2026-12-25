@@ -1,0 +1,4 @@
+#!/bin/bash
+# limit unattended-upgrades to security fixes
+
+fcopy -M /etc/apt/apt.conf.d/52unattended-upgrades-local

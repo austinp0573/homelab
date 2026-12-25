@@ -1,0 +1,4 @@
+#!/bin/bash
+# set the shell prompt for root, the sudo user, and any user added later
+
+$ROOTCMD bash -s -- --server < "$FAI/files/install-prompt/PERSONAL"

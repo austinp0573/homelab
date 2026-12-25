@@ -1,0 +1,4 @@
+#!/bin/bash
+# install every login shell file in files/etc/profile.d
+
+fcopy -rM /etc/profile.d

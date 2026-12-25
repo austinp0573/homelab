@@ -1,0 +1,36 @@
+#!/bin/bash
+
+set -euo pipefail
+
+: "${username:?username is not defined}"
+: "${USERPW:?USERPW is not defined}"
+
+# create the administrative account
+if ! $ROOTCMD getent passwd "$username" >/dev/null; then
+    $ROOTCMD useradd \
+        --create-home \
+        --user-group \
+        --shell /bin/bash \
+        "$username"
+fi
+
+# configure the account password and privileges
+$ROOTCMD chpasswd --encrypted <<< "${username}:${USERPW}"
+$ROOTCMD usermod --append --groups sudo "$username"
+
+# install the user's SSH authorized keys
+keyfile="$FAI/files/user-ssh-key/PERSONAL"
+
+if [[ -f "$keyfile" ]]; then
+    homedir=$($ROOTCMD getent passwd "$username" | cut -d: -f6)
+    group=$($ROOTCMD id -gn "$username")
+
+    install -d -m 0700 "$target$homedir/.ssh"
+
+    install -m 0600 \
+        "$keyfile" \
+        "$target$homedir/.ssh/authorized_keys"
+
+    $ROOTCMD chown "$username:$group" "$homedir/.ssh"
+    $ROOTCMD chown "$username:$group" "$homedir/.ssh/authorized_keys"
+fi
