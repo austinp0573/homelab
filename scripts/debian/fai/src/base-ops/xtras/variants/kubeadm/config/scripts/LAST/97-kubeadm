@@ -1,0 +1,36 @@
+#!/bin/bash
+# a node ready for kubeadm init or join. needs the containerd overlay
+set -euo pipefail
+
+# VARIABLES
+KUBERNETES_VERSION='1.38.*'     # the newest 1.38 patch. to pin one, use for example '1.38.0-*'
+KUBERNETES_REPO=https://pkgs.k8s.io/core:/stable:/v$(cut -d. -f1,2 <<< "$KUBERNETES_VERSION")/deb
+NODE_PACKAGES=(cri-tools iptables conntrack socat ethtool)
+INSTALL_LONGHORN_PACKAGES=yes   # yes, or no
+LONGHORN_PACKAGES=(open-iscsi nfs-common)
+HOLD=(containerd.io kubeadm kubelet kubectl)            # only updated by hand
+
+SERVICES=(kubelet.service)
+case $INSTALL_LONGHORN_PACKAGES in
+    yes) NODE_PACKAGES+=("${LONGHORN_PACKAGES[@]}"); SERVICES+=(iscsid.service) ;;
+    no) ;;
+    *) echo "INSTALL_LONGHORN_PACKAGES must be yes or no, not $INSTALL_LONGHORN_PACKAGES" >&2; exit 1 ;;
+esac
+
+$ROOTCMD install -d -m 0755 /etc/apt/keyrings
+$ROOTCMD curl -fsSL --retry 3 "$KUBERNETES_REPO/Release.key" -o /etc/apt/keyrings/kubernetes.asc
+cat > "$FAI_ROOT/etc/apt/sources.list.d/kubernetes.sources" <<SOURCES
+Types: deb
+URIs: $KUBERNETES_REPO/
+Suites: /
+Signed-By: /etc/apt/keyrings/kubernetes.asc
+SOURCES
+
+fcopy -M /etc/modules-load.d/kubernetes.conf /etc/crictl.yaml
+
+$ROOTCMD apt-get update --error-on=any
+$ROOTCMD apt-get install -y --no-install-recommends \
+    "kubeadm=$KUBERNETES_VERSION" "kubelet=$KUBERNETES_VERSION" "kubectl=$KUBERNETES_VERSION" \
+    "${NODE_PACKAGES[@]}"
+$ROOTCMD apt-mark hold "${HOLD[@]}"
+$ROOTCMD systemctl enable "${SERVICES[@]}"

@@ -1,0 +1,3 @@
+# overlay stores container images, vxlan carries pod traffic between nodes
+overlay
+vxlan
