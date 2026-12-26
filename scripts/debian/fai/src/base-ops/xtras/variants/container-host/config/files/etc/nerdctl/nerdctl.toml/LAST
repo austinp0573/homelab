@@ -1,0 +1,2 @@
+# keep nerdctl networks out of /etc/cni/net.d, which belongs to kubernetes
+cni_netconfpath = "/etc/nerdctl/net.d"

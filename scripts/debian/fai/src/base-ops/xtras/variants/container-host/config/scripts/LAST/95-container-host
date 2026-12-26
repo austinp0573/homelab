@@ -1,0 +1,31 @@
+#!/bin/bash
+# nerdctl for a container host. needs the containerd overlay
+set -euo pipefail
+
+# VARIABLES
+# the nerdctl version is set in files/usr/local/bin/update-nerdctl.sh/LAST
+INSTALL_MODE=both               # both (rootful and rootless), or rootful
+PACKAGES=(iptables)
+ROOTLESS_PACKAGES=(dbus-user-session slirp4netns uidmap)
+
+case $INSTALL_MODE in
+    both) PACKAGES+=("${ROOTLESS_PACKAGES[@]}") ;;
+    rootful) ;;
+    *) echo "INSTALL_MODE must be both or rootful, not $INSTALL_MODE" >&2; exit 1 ;;
+esac
+
+$ROOTCMD apt-get install -y --no-install-recommends "${PACKAGES[@]}"
+
+fcopy -M /etc/buildkit/buildkitd.toml /etc/nerdctl/nerdctl.toml
+fcopy -M /etc/systemd/system/containerd.service.d/apparmor.conf
+fcopy -m root,root,0755 /usr/local/bin/update-nerdctl.sh
+
+# each user finishes the rootless setup once, see xtras/variants/container-host/README.md
+if [[ $INSTALL_MODE == both ]]; then
+    fcopy -M /etc/systemd/system/user@.service.d/delegate.conf
+    # publishing ports needs iptables, and users have no /usr/sbin in PATH
+    $ROOTCMD ln -sf /usr/sbin/iptables /usr/local/bin/iptables
+fi
+
+# last, so a failed download leaves everything else in place
+$ROOTCMD /usr/local/bin/update-nerdctl.sh

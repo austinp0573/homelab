@@ -1,0 +1,3 @@
+# nerdctl's apparmor profile is lost at reboot, and containers cannot restart without it
+[Service]
+ExecStartPre=-/usr/local/bin/nerdctl apparmor load

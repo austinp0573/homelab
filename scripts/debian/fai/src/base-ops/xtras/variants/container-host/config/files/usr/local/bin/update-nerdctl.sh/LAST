@@ -1,0 +1,53 @@
+#!/bin/bash
+# install or update nerdctl, buildkit, the cni plugins, and the rootless tools
+# from the upstream nerdctl-full release. containerd and runc come from apt instead
+set -euo pipefail
+
+# VARIABLES
+NERDCTL_VERSION=latest          # latest, or a release number without the v
+RELEASES=https://github.com/containerd/nerdctl/releases
+INSTALL_DIR=/usr/local
+SKIP=(                          # already provided by containerd.io
+    bin/containerd
+    bin/containerd-shim-runc-v2
+    bin/ctr
+    bin/runc
+    lib/systemd/system/containerd.service
+)
+
+if [[ $EUID -ne 0 ]]; then
+    echo "run this with sudo" >&2
+    exit 1
+fi
+
+version=$NERDCTL_VERSION
+if [[ $version == latest ]]; then
+    # the latest url redirects to the newest version tag
+    version=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$RELEASES/latest")
+    version=${version##*/v}
+fi
+
+if [[ $("$INSTALL_DIR/bin/nerdctl" --version 2>/dev/null) == "nerdctl version $version" ]]; then
+    echo "nerdctl $version is already installed"
+    exit 0
+fi
+
+tarball=nerdctl-full-$version-linux-$(dpkg --print-architecture).tar.gz
+workdir=$(mktemp -d -p /var/tmp)
+trap 'rm -rf "$workdir"' EXIT
+cd "$workdir"
+
+echo "downloading $tarball"
+curl -fsSL --retry 3 -O "$RELEASES/download/v$version/$tarball"
+curl -fsSL --retry 3 -O "$RELEASES/download/v$version/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+
+tar -C "$INSTALL_DIR" --no-same-owner --anchored "${SKIP[@]/#/--exclude=}" -xzf "$tarball"
+"$INSTALL_DIR/bin/nerdctl" completion bash > /etc/bash_completion.d/nerdctl
+
+# systemctl skips the reload and restart when run in the installer
+systemctl daemon-reload
+systemctl enable buildkit.service
+systemctl restart buildkit.service
+
+echo "nerdctl $version installed"
