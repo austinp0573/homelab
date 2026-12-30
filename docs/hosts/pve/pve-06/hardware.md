@@ -41,7 +41,7 @@
     - `Maximum Payload` — **Auto** or **256B**. Larger is generally better for throughput; Auto lets the device negotiate.
 - Network Stack Configuration:
     - `Network Stack` — **enabled**
-- CSM Configuration:
+- **CSM Configuration:** - **MUST BE DISABLED, NO BIOS VIDEO OUTPUT IF ENABLED WITH 4G**
     - `CSM Support` — **disabled**
         - Had to switch `Video` to **uefi** and reboot so I could actually change `CSM Support` to **disabled**
 2. IntelRCSetup
