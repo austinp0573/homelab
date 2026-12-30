@@ -22,7 +22,7 @@ more docs
 
 ## export to git
 
-the public SSH key for root and the sudo user and the disposable `changeme` hashes are git inputs. keep private keys and real password hashes out of Git.
+the public SSH key for root and the sudo user and the disposable `changeme` hashes are git inputs
 
 on the factory, pack the config under `/tmp`. `tar -C /` keeps `etc/fai/` and `srv/fai/config/` relative in the archive and preserves executable modes.
 
@@ -53,7 +53,7 @@ git add -- etc/fai srv/fai/config
 git --no-pager diff --cached --stat -- etc/fai srv/fai/config
 ```
 
-commit the config, not the tarball. Git tracks the executable bit, not ownership or full UNIX modes.
+Git tracks the executable bit, not ownership or full UNIX modes.
 
 ## recreate the factory
 
