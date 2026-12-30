@@ -15,6 +15,7 @@ tealdeer
 tmux
 vim-nox
 whois
+tree
 
 # backports
 yq-go/trixie-backports
